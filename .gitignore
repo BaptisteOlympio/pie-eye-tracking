@@ -8,6 +8,7 @@
 *.bmp
 *.pyc
 __pycache__
+.venv/
 .$architecture.drawio.bkp
 .gitignore
 .$architecture.drawio.dtmp
