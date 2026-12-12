@@ -1,6 +1,6 @@
 import asyncio
+
 import websockets
-from websockets.exceptions import InvalidHandshake
 
 
 async def echo(websocket):
@@ -18,7 +18,7 @@ async def handle_http(reader, writer):
         return
 
     request = request_line.decode().strip()
-    if request.startswith("GET /health") or request.startswith("GET / "):
+    if request.startswith(("GET /health", "GET / ")):
         response_body = b"OK\n"
         response = (
             b"HTTP/1.1 200 OK\r\n"
@@ -57,7 +57,7 @@ async def main():
         flush=True,
     )
 
-    async with ws_server, http_server:  #
+    async with ws_server, http_server:
         await asyncio.Future()  # Run forever
 
 

@@ -1,6 +1,7 @@
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-from backend.services.connection_manager import manager
 import asyncio
+
+from backend.services.connection_manager import manager
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 ws_router = APIRouter()
 

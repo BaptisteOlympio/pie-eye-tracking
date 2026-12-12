@@ -1,9 +1,9 @@
-import sys
-import cv2
-import zmq
 import asyncio
-import zmq.asyncio
+
+import cv2
 import numpy as np
+import zmq
+import zmq.asyncio
 from get_ip_addr import get_ip_address
 
 port = "8080"

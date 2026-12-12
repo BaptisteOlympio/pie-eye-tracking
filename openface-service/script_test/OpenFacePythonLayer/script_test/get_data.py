@@ -1,11 +1,10 @@
 # IP_ADDRESS = "192.168.1.23"
 
-import sys
-import cv2
-import zmq
 import asyncio
-import zmq.asyncio
+
 import numpy as np
+import zmq
+import zmq.asyncio
 
 port = "8080"
 ip = "video-service"  # jsute en phase de test

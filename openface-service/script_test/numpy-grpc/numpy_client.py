@@ -1,7 +1,7 @@
-import numpy as np
 import json
 
 import grpc
+import numpy as np
 import numpy_pb2
 import numpy_pb2_grpc
 
@@ -21,7 +21,6 @@ def run():
         dico = json.loads(response.message)
         print(dico)
 
-    pass
 
 
 if __name__ == "__main__":

@@ -15,16 +15,16 @@ def get_ip_adress():
     if system == "Windows":
         command = "Get-NetIPAddress -AddressFamily IPv4 -InterfaceIndex $(Get-NetConnectionProfile | Select-Object -ExpandProperty InterfaceIndex) | Select-Object -ExpandProperty IPAddress"
         result = subprocess.run(
-            ["powershell.exe", command], capture_output=True, text=True
+            ["powershell.exe", command], capture_output=True, text=True, check=False
         )
         ipadress = result.stdout[:-1]
     elif system == "Linux":
         command = "hostname -I | awk '{print $1}'"
-        result = subprocess.run(command, shell=True, capture_output=True, text=True)
+        result = subprocess.run(command, shell=True, capture_output=True, text=True, check=False)
         ipadress = result.stdout[:-1]
     elif system == "Darwin":
         command = "ipconfig getifaddr en0"
-        result = subprocess.run(command, shell=True, capture_output=True, text=True)
+        result = subprocess.run(command, shell=True, capture_output=True, text=True, check=False)
         ipadress = result.stdout[:-1]
     else:
         ipadress = "*"

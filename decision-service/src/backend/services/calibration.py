@@ -1,13 +1,13 @@
 import asyncio
 import json
 import os
-
 from time import time
+
 import numpy as np
+from backend.config import load_calibration_data
 from backend.core import state
 from backend.services import process_frame
 from backend.services.connection_manager import manager
-from backend.config import load_calibration_data
 
 
 # -------------------------------
@@ -71,14 +71,13 @@ async def process_calibration():
         while time() - start_point_time < 1.3:
             try:
                 # Utiliser les données du process_frame au lieu du socket ZMQ
-                landmark = process_frame.process_frame.latest_landmark
                 gaze = process_frame.process_frame.latest_gaze
                 if gaze is not None and len(gaze) >= 2:
                     all_gaze_x.append(gaze[0])
                     all_gaze_y.append(gaze[1])
                 # TODO remplace pâr 1/FPS
                 await asyncio.sleep(0.03)  # ~30 Hz
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
                 print(f"Erreur calibration: {e}")
                 continue
 
@@ -105,14 +104,14 @@ async def process_calibration():
             calibration_config_path = os.path.join(
                 os.path.dirname(__file__), "..", "config", "calibration_data.json"
             )
-            with open(calibration_config_path, "w") as f:
+            with open(calibration_config_path, "w") as f:  # noqa: ASYNC230 -- calibration runs once on user action; blocking write is acceptable
                 json.dump(calibration_data, f, indent=4)
             print(f"Données de calibration sauvegardées dans {calibration_config_path}")
 
             # Run load_calibration.py to update the calibration data used by the gaze service
             load_calibration_data.load_calibration()
             print("Données de calibration rechargées dans le service de gaze.")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             print(
                 f"Erreur lors de la sauvegarde de la calibration ou du rechargement: {e}"
             )

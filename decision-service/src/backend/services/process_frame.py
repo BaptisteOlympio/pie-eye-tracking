@@ -1,17 +1,16 @@
-import zmq
-import zmq.asyncio
-import asyncio
-import numpy as np
-
 import sys
 from pathlib import Path
+
+import numpy as np
+import zmq
+import zmq.asyncio
+
 services_path = Path(__file__).parent
 
 sys.path.append(services_path)
 import grpc
-import backend.services.openfaceservice_pb2_grpc as openfaceservice_pb2_grpc
-import backend.services.openfaceservice_pb2 as openfaceservice_pb2
 from backend.core import state
+from backend.services import openfaceservice_pb2, openfaceservice_pb2_grpc
 
 
 class ProcessFrame:
@@ -43,7 +42,7 @@ class ProcessFrame:
             while True:
                 try:
                     parts = await socket.recv_multipart()
-                except Exception:
+                except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
                     # Socket closed or interrupted
                     return
                 yield parts
@@ -61,7 +60,7 @@ class ProcessFrame:
 
                 try:
                     frame = np.frombuffer(data_b, dtype=dtype).reshape(shape)
-                except Exception:
+                except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
                     print("frame canot be transform as numpy array")
                     continue
 

@@ -1,10 +1,10 @@
+import argparse
 import asyncio
+
 import numpy as np
+import pyopenface
 import zmq
 import zmq.asyncio
-import argparse
-import pyopenface
-
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--ip_vs", type=str)
@@ -29,7 +29,7 @@ async def _recv_multipart_async(socket):
     while True:
         try:
             parts = await socket.recv_multipart()
-        except Exception:
+        except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             # Socket closed or interrupted
             return
         yield parts
@@ -68,7 +68,7 @@ async def main():
 
         try:
             frame = np.frombuffer(data_b, dtype=dtype).reshape(shape)
-        except Exception:
+        except Exception:  # noqa: BLE001, S112 -- intentional: keep worker loop alive on any error; intentional: skip bad item and continue the loop
             # corrupted frame
             continue
 
@@ -76,7 +76,7 @@ async def main():
             continue
 
         # It's important to call landmarkinvideo before getgaze, getgaze don't calculate the landmark.
-        result = detector.landmarkinvideo(frame)
+        detector.landmarkinvideo(frame)  # side effect: populates landmarks for getgaze
         gaze = detector.getgaze(frame)
 
         await socket_gaze_sender.send_json(gaze)

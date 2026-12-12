@@ -1,12 +1,13 @@
+import asyncio
 import subprocess as sp
 import sys
+import time
+
 import cv2
-import zmq
-import asyncio
-import zmq.asyncio
 import numpy as np
 import pandas as pd
-import time
+import zmq
+import zmq.asyncio
 
 port = "8080"
 ip = "video-servicee"  # jsute en phase de test
@@ -33,8 +34,9 @@ async def recv_msg():
         cv2.imwrite("./current_img.png", arr)
         # print(arr)
         t0 = time.time()
-        OpenFace = sp.run(
-            ["FeatureExtraction", "-f", "./current_img.png", "-of", "OF_img.csv"]
+        sp.run(  # noqa: ASYNC221 -- test script: blocking subprocess is acceptable here
+            ["FeatureExtraction", "-f", "./current_img.png", "-of", "OF_img.csv"],
+            check=False,
         )
         t1 = time.time()
         time_list.append(t1 - t0)

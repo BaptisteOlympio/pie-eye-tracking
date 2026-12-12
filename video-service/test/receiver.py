@@ -1,8 +1,8 @@
 import asyncio
-import websockets
-import subprocess
-import numpy as np
+
 import cv2
+import numpy as np
+import websockets
 
 WIDTH, HEIGHT = 640, 480
 # ffmpeg = subprocess.Popen([

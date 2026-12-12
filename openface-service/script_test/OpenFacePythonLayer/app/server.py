@@ -1,12 +1,13 @@
 # Ce module va recevoir les frame par websocket et les écrit dans /dev/video0 avec ffmpeg.
 
+import argparse
 import asyncio
-import numpy as np
 import subprocess
+
+import numpy as np
 import pandas as pd
 import zmq
 import zmq.asyncio
-import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--ip_vs", type=str)
@@ -29,7 +30,7 @@ async def _recv_multipart_async(socket):
     while True:
         try:
             parts = await socket.recv_multipart()
-        except Exception:
+        except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             # Socket closed or interrupted
             return
         yield parts
@@ -46,7 +47,7 @@ def _write_to_ffmpeg(pipe, data: bytes) -> bool:
         return True
     except BrokenPipeError:
         return False
-    except Exception:
+    except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
         return False
 
 
@@ -62,7 +63,7 @@ async def write_frame():
     socket_video_service.connect(f"tcp://{ip_vs}:{port_vs}")
 
     print("[video-svc] launching ffmpeg to /dev/video0")
-    ffmpeg = subprocess.Popen(
+    ffmpeg = subprocess.Popen(  # noqa: ASYNC220 -- test script: blocking subprocess is acceptable here
         [
             "ffmpeg",
             "-y",
@@ -94,7 +95,7 @@ async def write_frame():
         shape = tuple(map(int, shape_b.decode().strip("()").split(",")))
         try:
             frame = np.frombuffer(data_b, dtype=dtype).reshape(shape)
-        except Exception:
+        except Exception:  # noqa: BLE001, S112 -- intentional: keep worker loop alive on any error; intentional: skip bad item and continue the loop
             # corrupted frame
             continue
 
@@ -165,7 +166,7 @@ async def gaze_sender():
                     row = df.tail(1)[columns].to_dict("records")[0]
                 await socket_gaze_sender.send_json(row)
 
-            except Exception:
+            except Exception:  # noqa: BLE001, S110 -- intentional: best-effort, failure is non-fatal; intentional: keep worker loop alive on any error
                 # corrupted row or missing columns
                 pass
 

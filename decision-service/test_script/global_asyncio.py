@@ -12,7 +12,6 @@ async def f1():
 
 
 async def f2():
-    global data_global
     while True:
         print("data global from f2", data_global)
         await asyncio.sleep(1)

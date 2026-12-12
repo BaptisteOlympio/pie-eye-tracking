@@ -1,6 +1,5 @@
-import platform
-import subprocess
 import os
+
 from get_ip_addr import get_ip_address
 
 
