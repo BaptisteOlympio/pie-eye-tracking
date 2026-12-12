@@ -23,4 +23,3 @@ openface-service/script_test/grpc
 *.ipynb
 **/devcontainer.json
 .ruff_cache
-.opencode/worktrees/
