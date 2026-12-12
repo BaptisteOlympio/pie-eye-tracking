@@ -3,6 +3,7 @@ services:
     image: bolympio/decision-service:main
     ports:
       - "8083:8083"
+    working_dir: /app
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8083"]
 
   openface-service : 
@@ -11,4 +12,4 @@ services:
     ports:
       - 8081
     tty: true
-    command: ["python3", "OpenFaceService.py"]
+    command: ["uv", "run", "src/OpenFaceService.py"]
