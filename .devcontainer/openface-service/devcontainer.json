@@ -16,6 +16,11 @@
   "appPort": [
     "8081:8081"
   ],
+  // Run as the non-root user defined in the Dockerfile and remap its uid to
+  // the host uid, so files git/tools write into the bind mount belong to you.
+  "remoteUser": "dev",
+  "containerUser": "dev",
+  "updateRemoteUserUID": true,
   "customizations": {
     "vscode": {
       "settings": {},

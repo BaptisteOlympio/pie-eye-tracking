@@ -25,5 +25,8 @@
       ]
     }
   },
-  "updateRemoteUserUID": true
+  "updateRemoteUserUID": true,
+  // Run as the non-root user defined in the Dockerfile
+  "remoteUser": "dev",
+  "containerUser": "dev"
 }
