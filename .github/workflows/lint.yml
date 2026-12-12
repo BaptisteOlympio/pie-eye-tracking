@@ -4,9 +4,10 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  ruff:
+  check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -17,3 +18,10 @@ jobs:
 
       - name: Run make check
         run: make check
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Delegates to the Makefile so CI and local runs stay in sync.
+      - name: Run make check-image
+        run: make check-image
