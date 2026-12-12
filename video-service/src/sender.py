@@ -1,12 +1,12 @@
-import cv2
+import argparse
 import asyncio
+
+import cv2
+import numpy as np
 import zmq
 import zmq.asyncio
-import argparse
-import platform
-import subprocess
-import numpy as np
 from utils import get_ip_adress
+
 # On récupère les arguments
 
 parser = argparse.ArgumentParser()
@@ -70,7 +70,7 @@ async def sender():
                     ]
                 )
                 await asyncio.sleep(1 / FPS)  # target FPS
-        except:
+        except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             cap.release()
 
         if not (stream_loop):

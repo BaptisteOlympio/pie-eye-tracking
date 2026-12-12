@@ -1,12 +1,10 @@
-from fastapi import FastAPI
-from contextlib import asynccontextmanager
-import asyncio
-from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+from backend.routers.configuration import configuration_router
 from backend.routers.interface import interface_router
 from backend.routers.ws import ws_router
-from backend.routers.configuration import configuration_router
-from backend.services import process_frame
-from pathlib import Path
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 root_path = Path(__file__).parent
 

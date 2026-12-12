@@ -1,5 +1,3 @@
-import os
-import json
 from backend.config import load_calibration_data
 from backend.config.load_IHM_config import IHM_CONFIG
 

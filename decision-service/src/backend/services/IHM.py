@@ -1,12 +1,13 @@
+# noqa: N999 -- module is named after the "IHM" (interface homme-machine) domain concept
 import asyncio
 import json
-from backend.services.connection_manager import manager
-from backend.services import process_frame
-from backend.services.logic_wheel import DecisionWheel, InterfaceManager
-from backend.services.perf import get_direction_from_gaze
-from backend.services.interpretation import get_direction_from_gaze
-from backend.core import state
+
 from backend.config.load_IHM_config import IHM_CONFIG
+from backend.core import state
+from backend.services import process_frame
+from backend.services.connection_manager import manager
+from backend.services.interpretation import get_direction_from_gaze
+from backend.services.logic_wheel import DecisionWheel, InterfaceManager
 
 
 async def IHM_task():
@@ -47,8 +48,6 @@ async def run_app_logic():
 
     try:
         while True:
-            frame = process_frame.process_frame.latest_frame
-            landmark = process_frame.process_frame.latest_landmark
             gaze = process_frame.process_frame.latest_gaze
 
             # La direction du regard (UP, DOWN, LEFT, RIGHT, CENTER) calculée à partir des coordonnées de gaze
@@ -91,5 +90,5 @@ async def run_app_logic():
 
             await asyncio.sleep(1.0 / FREQUENCE_LECTURE)
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
         print(f"Erreur App: {e}")

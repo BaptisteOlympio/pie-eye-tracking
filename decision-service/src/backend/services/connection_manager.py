@@ -1,10 +1,10 @@
-from typing import Dict
+
 from fastapi import WebSocket, WebSocketDisconnect
 
 
 class ConnectionManager:
     def __init__(self):
-        self.active_connections: list[Dict[str, WebSocket]] = []
+        self.active_connections: list[dict[str, WebSocket]] = []
 
     async def connect(self, websocket: WebSocket, client_type: str):
         await websocket.accept()

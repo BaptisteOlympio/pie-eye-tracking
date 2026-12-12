@@ -1,4 +1,3 @@
-import sys
 import zmq
 
 port = "8081"
@@ -8,7 +7,7 @@ context = zmq.Context()
 socket = context.socket(zmq.SUB)
 
 print("Collecting updates from weather server...")
-socket.connect("tcp://localhost:%s" % port)
+socket.connect(f"tcp://localhost:{port}")
 
 
 # Subscribe to zipcode, default is NYC, 10001
@@ -24,6 +23,5 @@ for update_nbr in range(5):
     print(topic, messagedata)
 
 print(
-    "Average messagedata value for topic '%s' was %dF"
-    % (topicfilter, total_value / update_nbr)
+    f"Average messagedata value for topic '{topicfilter}' was {total_value / update_nbr}F"
 )

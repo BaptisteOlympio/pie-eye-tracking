@@ -14,7 +14,7 @@ while True:
         # Write them back
         with open(file_path, "w") as f:
             f.writelines(last_lines)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
         print(f"Error processing file: {e}")
 
     time.sleep(sleep_time)

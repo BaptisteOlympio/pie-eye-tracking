@@ -1,11 +1,10 @@
-import grpc
-import openfaceservice_pb2_grpc
-import openfaceservice_pb2
-
 import asyncio
-import cv2
-import numpy as np
 from time import time
+
+import cv2
+import grpc
+import openfaceservice_pb2
+import openfaceservice_pb2_grpc
 
 
 async def run():

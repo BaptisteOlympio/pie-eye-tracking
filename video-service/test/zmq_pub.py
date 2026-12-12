@@ -1,12 +1,8 @@
-import zmq
 import asyncio
-import zmq.asyncio
-import random
-import sys
-import time
+
 import numpy as np
-import pickle
-from get_ip_addr import get_ip_address
+import zmq
+import zmq.asyncio
 from config import IP_ADDRESS
 
 port = "8080"

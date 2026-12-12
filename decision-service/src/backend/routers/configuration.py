@@ -1,9 +1,7 @@
+
+from backend.services import process_frame
 from fastapi import APIRouter
 from pydantic import BaseModel
-import asyncio
-
-from backend.core import state
-from backend.services import process_frame
 
 
 class Adress(BaseModel):

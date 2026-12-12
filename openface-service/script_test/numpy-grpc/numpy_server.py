@@ -1,18 +1,16 @@
+import json
 from concurrent import futures
 
 import grpc
+import numpy as np
 import numpy_pb2
 import numpy_pb2_grpc
-
-import numpy as np
-import json
 
 
 class NumpyServer(numpy_pb2_grpc.Numpy):
     def ProcessArray(self, request, context):
         dtype = np.dtype(request.dtype.decode())
         shape = tuple(map(int, request.shape.decode().strip("()").split(",")))
-        array = np.frombuffer(buffer=request.image, dtype=dtype).reshape(shape)
         response = {"dtype": str(dtype), "shape": str(shape)}
         response_b = json.dumps(response).encode("utf-8")
         return numpy_pb2.MessageResponse(message=response_b)

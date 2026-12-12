@@ -1,10 +1,11 @@
+import argparse
 import asyncio
-import numpy as np
+import sys
+
 import cv2
+import numpy as np
 import zmq
 import zmq.asyncio
-import argparse
-import sys
 
 # On récupère les arguments
 
@@ -32,7 +33,7 @@ async def _recv_multipart_async(socket):
     while True:
         try:
             parts = await socket.recv_multipart()
-        except Exception:
+        except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             # Socket closed or interrupted
             return
         yield parts
@@ -52,7 +53,6 @@ async def recv_msg():
 
 
 async def display_loop():
-    global latest_frame
     while True:
         if latest_frame is not None:
             cv2.imshow("test", latest_frame)

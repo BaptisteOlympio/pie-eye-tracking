@@ -1,11 +1,9 @@
-import zmq
-import zmq.asyncio
 import asyncio
-from backend.services.connection_manager import manager
-import numpy as np
-from backend.core import state
+
 import cv2
+from backend.core import state
 from backend.services import process_frame
+from backend.services.connection_manager import manager
 from backend.services.interpretation import get_direction_from_gaze
 
 
@@ -77,7 +75,7 @@ async def stream_video():
             # TODO ici pas mettre de sleep mais plutôt mettre une condition pour savoir si la valeur à changé.
             await asyncio.sleep(1 / 30)
 
-        except Exception as e:
+        except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             # print(e)
             await asyncio.sleep(1)
             continue

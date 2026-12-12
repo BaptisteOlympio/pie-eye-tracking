@@ -1,6 +1,5 @@
 import asyncio
-import numpy as np
-import subprocess
+
 import pandas as pd
 import zmq
 import zmq.asyncio
@@ -55,7 +54,7 @@ async def gaze_sender():
             try:
                 row = df.tail(1)[columns].to_dict("records")[0]
                 await socket_gaze_sender.send_json(row)
-            except Exception:
+            except Exception:  # noqa: BLE001, S110 -- intentional: best-effort, failure is non-fatal; intentional: keep worker loop alive on any error
                 # corrupted row or missing columns
                 pass
 

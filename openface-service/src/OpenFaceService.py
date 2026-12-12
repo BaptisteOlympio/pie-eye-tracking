@@ -1,12 +1,10 @@
-import openfaceservice_pb2_grpc
-import openfaceservice_pb2
-from concurrent import futures
+import asyncio
 
 import grpc
 import numpy as np
-import json
+import openfaceservice_pb2
+import openfaceservice_pb2_grpc
 import pyopenface
-import asyncio
 
 # Init pyopenface detector
 detector = pyopenface.Detector(
@@ -49,7 +47,7 @@ class OpenFaceService(openfaceservice_pb2_grpc.OpenFaceService):
             landmark_and_gaze = openfaceservice_pb2.LandmarkAndGaze(
                 landmark=landmark, gaze=gaze_angles
             )
-        except Exception as e:
+        except Exception:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             # print(e)
             return openfaceservice_pb2.LandmarkAndGaze()
 

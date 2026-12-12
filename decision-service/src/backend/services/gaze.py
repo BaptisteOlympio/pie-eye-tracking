@@ -1,11 +1,8 @@
 import asyncio
-import json
-import os
-from backend.services.connection_manager import manager
-from time import time
-import numpy as np
+
 from backend.core import state
 from backend.services import process_frame
+from backend.services.connection_manager import manager
 
 
 # -------------------------------
@@ -23,13 +20,11 @@ async def gaze_visualisation():
 
 async def process_gaze_visualisation():
     while True:
-        frame = process_frame.process_frame.latest_frame
-        landmark = process_frame.process_frame.latest_landmark
         gaze = process_frame.process_frame.latest_gaze
 
         try:
             gaze = {"x": float(gaze[0]), "y": float(gaze[1])}
             await manager.broadcast(gaze, client_type="visualisation")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
             print(f"Erreur lors de l'envoi des données de gaze visualisation : {e}")
         await asyncio.sleep(1 / 30)

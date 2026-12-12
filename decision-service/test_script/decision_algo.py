@@ -1,4 +1,5 @@
 from collections import deque
+
 import numpy as np
 
 # On fait un queue pour stocker les dernier regards
@@ -26,14 +27,5 @@ def decision(data):
     """
     Test méthode de decision, on vérifie
     """
-    threhlod_x_gauche = 0
-    threhlod_x_droite = 0
-    threhlod_y_haut = 0
-    threhlod_y_bas = 0
-
-    zone_gauche = (data[:, 0] < threhlod_x_gauche).all()
-    zone_droite = (data[:, 0] > threhlod_x_droite).all()
-    return
-
 
 decision(data=data)

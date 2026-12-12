@@ -22,3 +22,5 @@ openface-service/script_test/grpc
 *.vscode/
 *.ipynb
 **/devcontainer.json
+.ruff_cache
+.opencode/worktrees/

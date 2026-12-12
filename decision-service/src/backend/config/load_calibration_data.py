@@ -1,7 +1,6 @@
 import json
 import os
 
-
 # Variables globales pour stocker les données de calibration
 CALIBRATION_DATA = {}
 GAZE_MAX_X = 0.1

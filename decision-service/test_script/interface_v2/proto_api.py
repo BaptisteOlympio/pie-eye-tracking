@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from pathlib import Path
+
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse
 
@@ -14,11 +15,9 @@ sys.path.insert(0, str(decision_service_path))
 # 1. DecisionWheel : ce qui gère l'état des roues incrémentales et donc la gestion de l'état des devices
 # 2. FakeListDriver : Les "Yeux Virtuels" qui lisent le scénario de test.
 # 3. SmartHomeSystem : La "Mémoire de la Maison" qui stocke l'état réel (Lumière ON/OFF, etc.).
-from logic_wheel import DecisionWheel
 from fake_decision import FakeListDriver
+from logic_wheel import DecisionWheel
 from smart_home import SmartHomeSystem
-
-from app.services import process_frame
 
 app = FastAPI()
 
@@ -66,7 +65,7 @@ class InterfaceManager:
         elif self.mode == "ROOM_CONTROL":
             room_name = self.current_room
             # On demanself.de à la "Smart Home" la liste des objets de cette pièce
-            devices = home_system.get_room_devices(self.current_room)
+            devices = self.home_system.get_room_devices(self.current_room)
 
             # 1. Construction de la "File d'attente" (Liste à droite de l'écran)
             # On boucle sur tous les objets pour préparer leur affichage
@@ -241,7 +240,7 @@ async def run_app_logic():
             # On dort un peu pour respecter la fréquence (0.25s)
             await asyncio.sleep(sleep_time)
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- intentional: keep worker loop alive on any error
         print(f"Erreur App: {e}")
 
 
@@ -268,7 +267,7 @@ class ConnectionManager:
         for connection in self.active_connections:
             try:
                 await connection.send_text(message)
-            except:
+            except Exception:  # noqa: BLE001, S110 -- intentional: keep worker loop alive on any error
                 pass
 
 
@@ -286,7 +285,7 @@ async def startup_event():
 async def get():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     html_path = os.path.join(base_dir, "templates", "index.html")
-    with open(html_path, "r", encoding="utf-8") as f:
+    with open(html_path, "r", encoding="utf-8") as f:  # noqa: ASYNC230 -- test script: blocking file IO is acceptable here
         return HTMLResponse(content=f.read())
 
 
